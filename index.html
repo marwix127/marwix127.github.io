@@ -335,11 +335,11 @@
                 <div class="col-lg-7 mb-5 mb-lg-0">
                     <div class="profile-card">
                     <span class="profile-card-number">01 / Capacidades</span>
-                    <h3>Construyo software claro, útil y preparado para evolucionar.</h3>
+                    <h3>Construyo software útil y preparado para evolucionar.</h3>
                     <p class="lead">
                         Me especializo en desarrollo backend e integración de inteligencia artificial, con
                         experiencia práctica creando APIs, aplicaciones móviles y servicios desplegados en cloud.
-                        Disfruto traduciendo problemas complejos en soluciones mantenibles y experiencias sencillas.
+                        Disfruto convirtiendo problemas complejos en soluciones mantenibles y experiencias sencillas.
                     </p>
                     <ul class="profile-skills">
                         <li>
@@ -759,42 +759,26 @@
                                 </div>
                                 <h2>Descripción:</h2>
                                 <p class="mb-4">API REST para la reserva de pistas de un club deportivo (pádel, tenis y
-                                    fútbol sala). El reto central del proyecto es garantizar que dos personas no puedan
-                                    reservar la misma pista a la misma hora, ni siquiera cuando lo intentan en el mismo
-                                    milisegundo. En lugar de comprobar la disponibilidad y luego insertar (lo que deja
-                                    una ventana de carrera), la garantía vive en la propia base de datos mediante una
-                                    <em>exclusion constraint</em> de PostgreSQL:</p>
-                                <pre class="mb-4"><code>CONSTRAINT booking_no_overlap EXCLUDE USING gist (
-    court_id                            WITH =,
-    tstzrange(starts_at, ends_at, '[)') WITH &amp;&amp;
-) WHERE (status &lt;&gt; 'CANCELLED')</code></pre>
+                                    fútbol sala). El reto principal del proyecto es garantizar que dos personas no
+                                    puedan reservar la misma pista a la misma hora, ni siquiera cuando lo intentan en
+                                    el mismo milisegundo. En lugar de comprobar la disponibilidad y luego insertar, la
+                                    garantía vive en la propia base de datos mediante una restricción de exclusión de
+                                    PostgreSQL, de forma que no existe ninguna ventana de carrera. Es un proyecto
+                                    exclusivamente backend, sin interfaz.</p>
                                 <h2>Características:</h2>
                                 <p>
                                     - Java 21 · Spring Boot · Spring Data JPA / Hibernate · Maven<br>
-                                    - PostgreSQL 17 con la extensión <code>btree_gist</code> · migraciones con Flyway
-                                    (Hibernate solo valida el esquema)<br>
-                                    - Rangos semiabiertos <code>[)</code>: 10:00–11:00 y 11:00–12:00 no se solapan; las
-                                    reservas canceladas quedan fuera de la restricción<br>
-                                    - Gestión de deadlocks (<code>40P01</code>) bajo carga concurrente: reintento con una
-                                    transacción nueva mediante <code>TransactionTemplate</code><br>
-                                    - Cálculo de disponibilidad en una sola consulta por pista, con huecos configurables
-                                    (15–240 min)<br>
-                                    - Spring Security + JWT (HMAC-SHA256) con roles en el token y contraseñas con
-                                    BCrypt; el servidor controla roles y propiedad de las reservas<br>
-                                    - Errores uniformes según RFC 9457 (Problem Details) con
-                                    <code>@RestControllerAdvice</code><br>
-                                    - Zona horaria explícita: instantes absolutos (<code>timestamptz</code>) en reservas
-                                    y hora local en horarios de apertura<br>
-                                    - Tests con JUnit 5 + Testcontainers sobre PostgreSQL real: 8 intentos simultáneos
-                                    sobre el mismo hueco, reservas adyacentes y liberación del hueco al cancelar<br>
-                                    - Paquetes organizados por funcionalidad (availability, bookings, courts, users,
-                                    security, common)<br>
-                                </p>
-                                <h2>Endpoints:</h2>
-                                <p>
-                                    <code>POST /api/users</code> · <code>POST /api/auth/login</code> ·
-                                    <code>GET /api/courts</code> · <code>GET /api/courts/{id}/availability?date=</code>
-                                    · <code>POST /api/bookings</code> · <code>POST /api/bookings/{id}/cancel</code>
+                                    - PostgreSQL 17 con migraciones gestionadas por Flyway<br>
+                                    - Prevención de dobles reservas a nivel de base de datos, incluso bajo concurrencia<br>
+                                    - Reintento automático de la transacción cuando PostgreSQL detecta un deadlock<br>
+                                    - Cálculo de disponibilidad por pista y día con duración de hueco configurable<br>
+                                    - Autenticación con Spring Security + JWT y contraseñas cifradas con BCrypt<br>
+                                    - Respuestas de error uniformes según el estándar RFC 9457 (Problem Details)<br>
+                                    - Gestión explícita de zona horaria y horarios de apertura del club<br>
+                                    - Tests con JUnit 5 + Testcontainers sobre PostgreSQL real, incluyendo 8 reservas
+                                    simultáneas sobre el mismo hueco<br>
+                                    - Endpoints de registro, login, listado de pistas, disponibilidad, creación y
+                                    cancelación de reservas<br>
                                 </p>
                                 <a class="btn btn-primary" href="https://github.com/marwix127/court-booking"
                                     target="_blank">

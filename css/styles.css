@@ -14787,18 +14787,6 @@ button:focus-visible,
   color: #b7e6ec;
 }
 
-.portfolio-modal pre {
-  padding: 1rem 1.2rem;
-  overflow-x: auto;
-  color: #b7e6ec;
-  font-size: 0.78rem;
-  line-height: 1.6;
-  text-align: left;
-  background: rgba(8, 17, 29, 0.7);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
 /* Featured main card: horizontal layout on desktop */
 @media (min-width: 992px) {
   .featured-project-main {
