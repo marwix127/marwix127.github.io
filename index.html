@@ -7,7 +7,7 @@
     <meta name="description"
         content="Portafolio de Marcel El Mouhajir, desarrollador de software especializado en backend, inteligencia artificial, cloud y aplicaciones multiplataforma." />
     <meta name="keywords"
-        content="Marcel El Mouhajir, desarrollador backend, inteligencia artificial, Node.js, .NET, Flutter, Barcelona" />
+        content="Marcel El Mouhajir, desarrollador backend, inteligencia artificial, big data, machine learning, PySpark, Node.js, .NET, Flutter, Barcelona" />
     <meta name="author" content="Marcel El Mouhajir Moncunill" />
     <meta name="theme-color" content="#0d1117" />
     <title>Marcel Moncunill | Desarrollador de software</title>
@@ -134,7 +134,7 @@
                     </div>
                 </div>
                 <div class="hero-metrics">
-                    <div><strong>10</strong><span>proyectos</span></div>
+                    <div><strong>11</strong><span>proyectos</span></div>
                     <div><strong>6</strong><span>certificaciones</span></div>
                     <div><strong>C1</strong><span>inglés</span></div>
                 </div>
@@ -178,35 +178,45 @@
                     </div>
                 </article>
                 <article class="featured-project">
+                    <div class="project-visual project-visual-wattcast">
+                        <img src="assets/img/portfolio/wattcast/web.png"
+                            alt="Web de Wattcast con la predicción del precio de la luz de mañana" loading="lazy" />
+                        <span class="project-type">Big Data · ML</span>
+                    </div>
+                    <div class="featured-project-body">
+                        <div class="project-meta"><span>02</span><span>Datos e IA</span></div>
+                        <h3>Wattcast</h3>
+                        <p>Predicción horaria del precio de la electricidad en España con datos públicos.
+                            Pipeline por capas en PySpark y XGBoost con reentrenamiento mensual: un 15,5 % menos
+                            de error que la referencia.</p>
+                        <div class="project-stack">
+                            <span>PySpark</span><span>XGBoost</span><span>Power BI</span>
+                        </div>
+                        <div class="project-actions">
+                            <button class="project-link" type="button" data-bs-toggle="modal"
+                                data-bs-target="#modal-wattcast">
+                                Ver proyecto <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <a href="https://prediccion-electricidad.vercel.app/" target="_blank" rel="noopener"
+                                aria-label="Web en vivo de Wattcast"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <a href="https://github.com/marwix127/prediccion-precio-luz-espana" target="_blank"
+                                rel="noopener" aria-label="Repositorio de Wattcast"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </article>
+                <article class="featured-project">
                     <div class="project-visual project-visual-stronger">
                         <i class="fa-solid fa-dumbbell"></i>
                         <span class="project-type">Mobile · IA</span>
                     </div>
                     <div class="featured-project-body">
-                        <div class="project-meta"><span>02</span><span>Aplicación móvil</span></div>
+                        <div class="project-meta"><span>03</span><span>Aplicación móvil</span></div>
                         <h3>Stronger</h3>
                         <p>Experiencia fitness multiplataforma con asistente inteligente, seguimiento y
                             visualización de progreso.</p>
                         <div class="project-stack"><span>Flutter</span><span>IA</span><span>Analytics</span></div>
                         <button class="project-link" type="button" data-bs-toggle="modal"
                             data-bs-target="#modal-stronger">
-                            Ver proyecto <i class="fas fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </article>
-                <article class="featured-project">
-                    <div class="project-visual project-visual-asl">
-                        <i class="fa-solid fa-hands-asl-interpreting"></i>
-                        <span class="project-type">Computer vision</span>
-                    </div>
-                    <div class="featured-project-body">
-                        <div class="project-meta"><span>03</span><span>Machine Learning</span></div>
-                        <h3>ASL Virtual Cam</h3>
-                        <p>Traducción de lengua de signos en tiempo real integrada como cámara virtual para
-                            videollamadas.</p>
-                        <div class="project-stack"><span>Python</span><span>MediaPipe</span><span>MLP</span></div>
-                        <button class="project-link" type="button" data-bs-toggle="modal"
-                            data-bs-target="#modal-asl">
                             Ver proyecto <i class="fas fa-arrow-right"></i>
                         </button>
                     </div>
@@ -240,12 +250,24 @@
                             data-bs-target="#project-archive" aria-expanded="false" aria-controls="project-archive">
                             <span class="when-collapsed">Ver archivo completo</span>
                             <span class="when-expanded">Ocultar archivo</span>
-                            <span class="project-index-count">6</span>
+                            <span class="project-index-count">7</span>
                             <i class="fas fa-chevron-down"></i>
                         </button>
                     </div>
                     <div class="collapse" id="project-archive">
                     <ul class="list-group project-index">
+                        <li class="list-group-item project-item d-flex align-items-center justify-content-between"
+                            style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#modal-asl">
+                            <div class="d-flex align-items-center">
+                                <i class="fa-solid fa-hands-asl-interpreting fa-2x me-3" style="color:#f59f00;"></i>
+                                <div>
+                                    <div class="fw-bold">ASL Virtual Cam</div>
+                                    <small class="text-muted">Traducción de lengua de signos en tiempo real — Python ·
+                                        MediaPipe · MLP</small>
+                                </div>
+                            </div>
+                            <div><span class="badge bg-secondary">Ver</span></div>
+                        </li>
                         <li class="list-group-item project-item d-flex align-items-center justify-content-between"
                             style="cursor:pointer;" data-bs-toggle="modal" data-bs-target="#modal-usermanagement">
                             <div class="d-flex align-items-center">
@@ -337,7 +359,7 @@
                     <span class="profile-card-number">01 / Capacidades</span>
                     <h3>Construyo software útil y preparado para evolucionar.</h3>
                     <p class="lead">
-                        Me especializo en desarrollo backend e integración de inteligencia artificial, con
+                        Me especializo en desarrollo backend e integración de inteligencia artificial y pipelines de datos, con
                         experiencia práctica creando APIs, aplicaciones móviles y servicios desplegados en cloud.
                         Disfruto convirtiendo problemas complejos en soluciones mantenibles y experiencias sencillas.
                     </p>
@@ -567,6 +589,140 @@
                                 </p>
                                 <a class="btn btn-primary" href="https://github.com/marwix127/ContractLens"
                                     target="_blank">
+                                    <i class="fa-brands fa-github"></i> Ver Repositorio
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- modal-wattcast: Wattcast (predicción del precio de la electricidad) -->
+    <div class="portfolio-modal modal fade" id="modal-wattcast" tabindex="-1" aria-labelledby="modal-wattcast"
+        aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal"
+                        aria-label="Close"></button></div>
+                <div class="modal-body text-center pb-5">
+                    <div class="container">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Wattcast</h2>
+                                <div class="divider-custom">
+                                    <div class="divider-custom-line"></div>
+                                    <div class="divider-custom-icon"><i class="fa-solid fa-bolt"></i></div>
+                                    <div class="divider-custom-line"></div>
+                                </div>
+                                <h2>Descripción:</h2>
+                                <p class="mb-4">
+                                    Sistema que predice el precio del mercado eléctrico diario en España para cada
+                                    hora del día siguiente, usando solo datos públicos y gratuitos: el precio y las
+                                    previsiones de demanda, eólica y solar de Red Eléctrica (API de ESIOS) y la
+                                    meteorología de Open-Meteo. Procesa 24.840 horas de datos, de enero de 2024 a
+                                    octubre de 2026, con un pipeline de PySpark en tres capas. El modelo XGBoost se
+                                    reentrena cada mes y predice cuánto se aparta el precio de su media semanal, lo que
+                                    le permite seguir los cambios de nivel del mercado. En doce meses de prueba reduce
+                                    el error medio un 15,5 % y el RMSE un 29 % frente a repetir el precio del día
+                                    anterior. La predicción del día siguiente se publica en una web, con su error
+                                    medido en vivo, y el análisis completo se consulta en un cuadro de mando de Power BI.
+                                </p>
+                                <div id="carousel-wattcast" class="carousel slide rounded overflow-hidden mb-5"
+                                    data-bs-ride="carousel">
+                                    <div class="carousel-indicators">
+                                        <button type="button" data-bs-target="#carousel-wattcast"
+                                            data-bs-slide-to="0" class="active" aria-current="true"
+                                            aria-label="Captura 1"></button>
+                                        <button type="button" data-bs-target="#carousel-wattcast"
+                                            data-bs-slide-to="1" aria-label="Captura 2"></button>
+                                        <button type="button" data-bs-target="#carousel-wattcast"
+                                            data-bs-slide-to="2" aria-label="Captura 3"></button>
+                                        <button type="button" data-bs-target="#carousel-wattcast"
+                                            data-bs-slide-to="3" aria-label="Captura 4"></button>
+                                        <button type="button" data-bs-target="#carousel-wattcast"
+                                            data-bs-slide-to="4" aria-label="Captura 5"></button>
+                                    </div>
+                                    <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                                            <img class="d-block w-100" src="assets/img/portfolio/wattcast/web.png"
+                                                alt="Web pública con la predicción del precio de mañana" />
+                                        </div>
+                                        <div class="carousel-item">
+                                            <img class="d-block w-100"
+                                                src="assets/img/portfolio/wattcast/prediccion.png"
+                                                alt="Precio real frente a predicción en el cuadro de mando" loading="lazy" />
+                                        </div>
+                                        <div class="carousel-item">
+                                            <img class="d-block w-100"
+                                                src="assets/img/portfolio/wattcast/modelos.png"
+                                                alt="Comparación de modelos por mes y por hora" loading="lazy" />
+                                        </div>
+                                        <div class="carousel-item">
+                                            <img class="d-block w-100"
+                                                src="assets/img/portfolio/wattcast/variables.png"
+                                                alt="Importancia de las variables y relación entre solar y precio" loading="lazy" />
+                                        </div>
+                                        <div class="carousel-item">
+                                            <img class="d-block w-100" src="assets/img/portfolio/wattcast/dia.png"
+                                                alt="Detalle horario de un día en el mercado eléctrico" loading="lazy" />
+                                        </div>
+                                    </div>
+                                    <button class="carousel-control-prev" type="button"
+                                        data-bs-target="#carousel-wattcast" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Anterior</span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button"
+                                        data-bs-target="#carousel-wattcast" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Siguiente</span>
+                                    </button>
+                                </div>
+                                <h2>Stack tecnológico:</h2>
+                                <p>
+                                    <strong>Ingesta</strong> — Python<br>
+                                    - API de ESIOS (Red Eléctrica) — precio y previsiones de demanda, eólica y solar<br>
+                                    - API de Open-Meteo — temperatura en las 5 ciudades con más consumo, y viento y
+                                    radiación en las zonas con más potencia instalada<br>
+                                    - Descargas relanzables que continúan donde se quedaron
+                                </p>
+                                <p>
+                                    <strong>Procesamiento</strong> — Apache Spark (PySpark)<br>
+                                    - Pipeline por lotes en tres capas: <code>raw</code> (JSON), <code>clean</code> y
+                                    <code>features</code> (Parquet)<br>
+                                    - Controles de calidad automáticos: horas completas, duplicados y nulos<br>
+                                    - Tratamiento de los cambios del mercado: precios cada 15 minutos y demanda con
+                                    autoconsumo<br>
+                                    - Variables de calendario en hora local, retardos de 24 y 168 horas y media semanal
+                                </p>
+                                <p>
+                                    <strong>Modelado</strong> — pandas · scikit-learn · XGBoost<br>
+                                    - Comparación con una referencia ingenua (precio de ayer) y una regresión Ridge<br>
+                                    - Validación walk-forward: reentrenamiento mensual durante 12 meses de prueba<br>
+                                    - Búsqueda de hiperparámetros con validación cruzada temporal
+                                </p>
+                                <p>
+                                    <strong>Resultados</strong><br>
+                                    - MAE de 17,20 €/MWh frente a 20,36 de la referencia (−15,5 %)<br>
+                                    - RMSE un 29 % menor, con la mayor mejora en las horas solares<br>
+                                    - La previsión solar es la variable con más peso en el modelo
+                                </p>
+                                <p>
+                                    <strong>Visualización</strong><br>
+                                    - Web pública en Vercel con la predicción hora a hora del día siguiente y su error
+                                    medido en vivo<br>
+                                    - Cuadro de mando de Power BI de cuatro páginas: predicción, comparación de
+                                    modelos, variables y detalle de un día
+                                </p>
+                                <a class="btn btn-primary" href="https://prediccion-electricidad.vercel.app/"
+                                    target="_blank" rel="noopener">
+                                    <i class="fas fa-arrow-up-right-from-square"></i> Ver web en vivo
+                                </a>
+                                <a class="btn btn-primary"
+                                    href="https://github.com/marwix127/prediccion-precio-luz-espana" target="_blank"
+                                    rel="noopener">
                                     <i class="fa-brands fa-github"></i> Ver Repositorio
                                 </a>
                             </div>

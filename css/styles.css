@@ -15012,3 +15012,21 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+.project-visual-wattcast {
+  background:
+    radial-gradient(circle at 30% 70%, rgba(252, 196, 25, 0.14), transparent 50%),
+    repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.018) 18px 19px),
+    #121a1f;
+}
+
+.project-visual-wattcast > svg {
+  color: #fcc419;
+}
+
+/* Capturas en tarjetas pequeñas: rellenan la zona visual sin alargar la tarjeta */
+.featured-project:not(.featured-project-main) .project-visual img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 0;
+}
