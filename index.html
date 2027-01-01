@@ -160,7 +160,7 @@
                     <div class="project-body">
                         <h3>Wattcast <span>Big Data y machine learning</span></h3>
                         <p>Predice el precio de la luz en España para cada hora del día siguiente, a partir de datos públicos.</p>
-                        <p class="project-proof"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Un 15,5 % menos de error que repetir el precio del día anterior.</p>
+                        <p class="project-proof"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Un 29 % menos de error que repetir el precio del día anterior, en 12 meses de prueba.</p>
                         <ul class="tags" aria-label="Tecnologías"><li>PySpark</li><li>XGBoost</li><li>Power BI</li></ul>
                         <div class="project-actions">
                             <button class="button button-secondary" type="button" data-bs-toggle="modal" data-bs-target="#modal-wattcast" aria-label="Ver detalles de Wattcast">Ver detalles</button>
@@ -459,7 +459,7 @@
                     <button class="case-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-xmark"/></svg></button>
                 </div>
                 <div class="modal-body">
-                    <p class="case-intro">Sistema que predice el precio del mercado eléctrico diario en España para cada hora del día siguiente, usando solo datos públicos y gratuitos: el precio y las previsiones de demanda, eólica y solar de Red Eléctrica (API de ESIOS) y la meteorología de Open-Meteo. Procesa 24.840 horas de datos, de enero de 2024 a octubre de 2026, con un pipeline de PySpark en tres capas. El modelo XGBoost se reentrena cada mes y predice cuánto se aparta el precio de su media semanal, lo que le permite seguir los cambios de nivel del mercado. En doce meses de prueba reduce el error medio un 15,5 % y el RMSE un 29 % frente a repetir el precio del día anterior. La predicción del día siguiente se publica en una web, con su error medido en vivo, y el análisis completo se consulta en un cuadro de mando de Power BI.</p>
+                    <p class="case-intro">Sistema que predice el precio del mercado eléctrico diario en España para cada hora del día siguiente, usando solo datos públicos y gratuitos: el precio y las previsiones de demanda, eólica y solar de Red Eléctrica (API de ESIOS), la meteorología de Open-Meteo y el precio del gas de MIBGAS. Procesa 24.840 horas de datos, de enero de 2024 a octubre de 2026, con un pipeline de PySpark en tres capas. La predicción combina Ridge y XGBoost, que se reentrenan cada día, y estima cuánto se aparta el precio de su media semanal, lo que le permite seguir los cambios de nivel del mercado. En doce meses de prueba reduce el error medio un 29 % y el RMSE un 39 % frente a repetir el precio del día anterior. La predicción del día siguiente se publica en una web, con su error medido en vivo. El proyecto nació como trabajo final del curso de IA y Big Data, con un cuadro de mando de Power BI, y después mejoré el modelo y lo automaticé.</p>
                     <div class="case-actions">
                         <a class="button button-primary" href="https://prediccion-electricidad.vercel.app/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right-from-square"/></svg> Ver web en vivo</a>
                         <a class="button button-secondary" href="https://github.com/marwix127/prediccion-precio-luz-espana" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Ver código en GitHub</a>
@@ -472,15 +472,15 @@
                             </figure>
                             <figure class="carousel-item">
                                 <img src="assets/img/portfolio/wattcast/prediccion.png" alt="" width="1322" height="751" loading="lazy" />
-                                <figcaption>2 de 5. Precio real frente a predicción en el cuadro de mando</figcaption>
+                                <figcaption>2 de 5. Precio real frente a predicción (Power BI, primera versión del modelo)</figcaption>
                             </figure>
                             <figure class="carousel-item">
                                 <img src="assets/img/portfolio/wattcast/modelos.png" alt="" width="1324" height="751" loading="lazy" />
-                                <figcaption>3 de 5. Comparación de modelos por mes y por hora</figcaption>
+                                <figcaption>3 de 5. Comparación de modelos (Power BI, primera versión del modelo)</figcaption>
                             </figure>
                             <figure class="carousel-item">
                                 <img src="assets/img/portfolio/wattcast/variables.png" alt="" width="1317" height="746" loading="lazy" />
-                                <figcaption>4 de 5. Importancia de las variables y relación entre solar y precio</figcaption>
+                                <figcaption>4 de 5. Importancia de las variables (Power BI, primera versión del modelo)</figcaption>
                             </figure>
                             <figure class="carousel-item">
                                 <img src="assets/img/portfolio/wattcast/dia.png" alt="" width="1323" height="743" loading="lazy" />
@@ -500,6 +500,7 @@
                         <ul>
                             <li>API de ESIOS (Red Eléctrica): precio y previsiones de demanda, eólica y solar</li>
                             <li>API de Open-Meteo: temperatura en las 5 ciudades con más consumo, y viento y radiación en las zonas con más potencia instalada</li>
+                            <li>MIBGAS: precio diario del gas</li>
                             <li>Descargas relanzables que continúan donde se quedaron</li>
                         </ul>
                     </section>
@@ -518,16 +519,23 @@
                         <p>pandas · scikit-learn · XGBoost</p>
                         <ul>
                             <li>Comparación con una referencia ingenua (precio de ayer) y una regresión Ridge</li>
-                            <li>Validación walk-forward: reentrenamiento mensual durante 12 meses de prueba</li>
+                            <li>Validación walk-forward: reentrenamiento diario durante 12 meses de prueba</li>
                             <li>Búsqueda de hiperparámetros con validación cruzada temporal</li>
                         </ul>
                     </section>
                     <section>
                         <h4>Resultados</h4>
                         <ul>
-                            <li>MAE de 17,20 €/MWh frente a 20,36 de la referencia (−15,5 %)</li>
-                            <li>RMSE un 29 % menor, con la mayor mejora en las horas solares</li>
-                            <li>La previsión solar es la variable con más peso en el modelo</li>
+                            <li>MAE de 14,40 €/MWh frente a 20,36 de la referencia (−29 %)</li>
+                            <li>RMSE de 19,39 €/MWh frente a 31,63 (−39 %)</li>
+                            <li>Mejora acumulada desde la primera versión, que reducía el error un 15,5 %</li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h4>Producción</h4>
+                        <p>GitHub Actions · PostgreSQL en Supabase</p>
+                        <ul>
+                            <li>Cada mañana descarga los datos, reentrena los modelos y guarda la predicción antes de la subasta</li>
                         </ul>
                     </section>
                     <section>
