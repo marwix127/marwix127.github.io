@@ -20,16 +20,20 @@ There is nothing to build, lint, or test. Validate changes by viewing them in th
 
 Three source files do all the work; everything else under `assets/` is media.
 
-- **`index.html`** (~1200 lines) — the entire site: navbar, hero/masthead, Proyectos (portfolio), CV, and Contacto sections, plus one Bootstrap **modal per project**. The portfolio has two tiers: a `.featured-projects` grid of `<article class="featured-project">` cards (the first one, `.featured-project-main`, spans the full row), and a `#project-archive` Bootstrap collapse (closed by default, toggled from `.project-index-toggle` — keep its `.project-index-count` in sync) holding compact `<li class="project-item">` rows. Both kinds open a modal via `data-bs-target="#modal-*"` (e.g. `#modal-courtbooking`, `#modal-usermanagement`). Adding a project = add the card or list item *and* its matching modal, and bump the `hero-metrics` project count.
-- **`css/styles.css`** (~13.5k lines) — vendored **Start Bootstrap "Freelancer" v7.0.7** theme (full Bootstrap is bundled in here) followed by a custom "PORTFOLIO PRO" dark-mode design system layered on top. The custom layer is driven by CSS variables (`--bg-dark`, `--accent-1/2/3`, `--radius-lg`, etc.) defined in `:root` near the top. Prefer these tokens over hard-coded colors when styling.
-- **`js/scripts.js`** (~82 lines) — vendored Freelancer script (navbar shrink-on-scroll + Bootstrap ScrollSpy + collapse-on-click) plus one custom feature: **lazy-loaded modal videos**. A `<video data-src="...">` inside a `.portfolio-modal` only loads and plays when the modal opens (`shown.bs.modal`), and pauses + resets on close. It attempts unmuted playback first and falls back to muted autoplay if the browser blocks it.
+- **`index.html`** — the entire site: navbar, hero, Proyectos (`#portfolio`), Experiencia y formación (`#experience`), Perfil técnico (`#profile`) and Contacto (`#contact`), plus one Bootstrap **modal per project**. Projects have two tiers: `.featured-projects` holds `<article class="project">` cards on a 12-column grid (`.project-wide` = 7, `.project-narrow` = 5, so each row pairs one of each), and `#project-archive` is a Bootstrap collapse (closed by default) with `<li class="project-item"><button>` rows. Both open a modal via `data-bs-target="#modal-*"`. Adding a project = add the card or list item *and* its matching modal (title `id="modal-*-title"`, referenced by `aria-labelledby`), and keep `.project-index-count` in sync.
+- **Icons** are an inline SVG sprite at the top of `<body>` (Font Awesome Free paths). Use `<svg class="icon" aria-hidden="true"><use href="#i-name"/></svg>`; to add an icon, add its `<symbol id="i-name">`.
+- **`css/styles.css`** — vendored **Start Bootstrap "Freelancer" v7.0.7** theme (full Bootstrap bundled) followed, at the end of the file, by the custom **"PORTFOLIO PRO"** section. It is driven by `:root` variables (`--ink`, `--surface`, `--copy`, `--cyan`, `--radius`, etc.). Prefer these tokens over hard-coded colors, and keep text at 0.84rem or larger.
+- **`js/scripts.js`** — vendored Freelancer script (navbar shrink-on-scroll, collapse-on-click) plus the active-section highlight in the navbar and **lazy-loaded modal videos**: a `<video data-src="...">` inside a `.portfolio-modal` only loads and plays when the modal opens, and pauses + resets on close.
 
-External dependencies are loaded from CDNs (Font Awesome 6.3, Google Fonts "Inter"); Bootstrap's JS/CSS is vendored, not from CDN.
+The experience, education and certifications on the page mirror `assets/cv.pdf`; update both together.
+
+Google Fonts "Inter" and Bootstrap's JS are loaded from CDNs; Bootstrap's CSS is vendored.
 
 ## Assets
 
 - `assets/cv.pdf`, `assets/cv_eng.pdf` — downloadable CVs (Spanish / English), linked from the CV section.
-- `assets/img/portfolio/` — project thumbnails and `icono*` icons.
+- `assets/img/portfolio/` — project screenshots for the modals (always `loading="lazy"`, with `width`/`height`). `cards/` has the cropped WebP versions used in the hero and cards.
+- `assets/img/og.png` — 1200×630 preview shown when the link is shared.
 - `assets/videos/` — project demo videos referenced via `data-src` in modals.
 
 ## Conventions

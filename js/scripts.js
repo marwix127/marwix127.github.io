@@ -29,14 +29,22 @@ window.addEventListener('DOMContentLoaded', event => {
     // Shrink the navbar when page is scrolled
     document.addEventListener('scroll', navbarShrink);
 
-    // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            rootMargin: '0px 0px -40%',
+    // Marca en el menú la sección que ocupa el centro de la pantalla
+    const navLinks = document.querySelectorAll('#mainNav .nav-link');
+    const spy = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach(entry => {
+            navLinks.forEach(link => {
+                const current = link.getAttribute('href') === '#' + entry.target.id;
+                link.classList.toggle('active', current);
+                if (current) {
+                    link.setAttribute('aria-current', 'location');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
         });
-    };
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    document.querySelectorAll('header[id], section[id]').forEach(section => spy.observe(section));
 
     // Collapse responsive navbar when toggler is visible
     const navbarToggler = document.body.querySelector('.navbar-toggler');
@@ -75,23 +83,6 @@ window.addEventListener('DOMContentLoaded', event => {
             if (v) {
                 v.pause();
                 v.currentTime = 0;
-            }
-        });
-    });
-
-    // Make the compact project index fully keyboard-accessible.
-    const projectItems = document.querySelectorAll('.project-item[data-bs-target]');
-    projectItems.forEach(item => {
-        const projectName = item.querySelector('.fw-bold')?.textContent?.trim() || 'proyecto';
-        item.setAttribute('role', 'button');
-        item.setAttribute('tabindex', '0');
-        item.setAttribute('aria-label', `Abrir detalles de ${projectName}`);
-        item.addEventListener('keydown', event => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            const modalElement = document.querySelector(item.dataset.bsTarget);
-            if (modalElement) {
-                bootstrap.Modal.getOrCreateInstance(modalElement).show();
             }
         });
     });
